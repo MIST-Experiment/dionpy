@@ -131,7 +131,10 @@ def raytrace(
 
         # Calculating absorption and emission: part 2
         freq_p = plasfreq(ed)
-        atten[..., i] = np.exp(-0.5 * freq_p ** 2 / (freq_om ** 2 + freq_c ** 2) * freq_c * ds / _LIGHT_SPEED)
+        # Power (brightness temperature) transmission of the layer. The power absorption
+        # coefficient is kappa = w_p^2 * nu_c / (c * (w^2 + nu_c^2)), twice the amplitude one;
+        # the emission below uses the same factor in the radiative-transfer equation.
+        atten[..., i] = np.exp(-freq_p ** 2 / (freq_om ** 2 + freq_c ** 2) * freq_c * ds / _LIGHT_SPEED)
         emiss[..., i] = (1 - atten[..., i]) * et
 
     delta_theta = np.where(inf_theta_mask == 0, delta_theta, np.inf)
